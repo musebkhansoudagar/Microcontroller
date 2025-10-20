@@ -1,0 +1,94 @@
+/* Reset default browser styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+/* Body Styling */
+body {
+    background: linear-gradient(to right, #e6f0ff, #f7f9fc);
+    color: #222;
+    line-height: 1.6;
+    padding: 30px 60px;
+}
+
+/* Main Heading */
+h1 {
+    text-align: center;
+    font-size: 2.4em;
+    color: #003366;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Subheadings */
+h2 {
+    color: #004080;
+    font-size: 1.8em;
+    margin-top: 30px;
+    border-bottom: 3px solid #004080;
+    padding-bottom: 8px;
+}
+
+/* Component titles (h3) */
+h3 {
+    color: #0059b3;
+    margin-top: 18px;
+    margin-bottom: 5px;
+    font-size: 1.3em;
+}
+
+/* Paragraph text */
+p {
+    margin-bottom: 18px;
+    font-size: 1.05em;
+    text-align: justify;
+}
+
+/* Add a styled box for main sections */
+section, h2 + p, h2 + div, h2 + ul {
+    background: #ffffff;
+    padding: 18px 25px;
+    margin-top: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 64, 128, 0.1);
+}
+
+/* List styling (if any later added) */
+ul {
+    list-style-type: square;
+    padding-left: 25px;
+}
+
+/* Add spacing between sections */
+h2 + p, h3 + p {
+    margin-top: 8px;
+}
+
+/* Hover effects for headings */
+h2:hover {
+    color: #0073e6;
+    transition: color 0.3s ease;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    body {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 1.8em;
+    }
+
+    h2 {
+        font-size: 1.4em;
+    }
+
+    p {
+        font-size: 1em;
+    }
+}

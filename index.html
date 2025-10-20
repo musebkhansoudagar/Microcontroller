@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Microcontroller</title>
+</head>
+
+<body>
+    <link rel="stylesheet" href="style.css">
+
+    <h1>Visitor Counter System</h1>
+    <h2>Project title</h2>
+    <p>Title: Visitor Counter System Using IR Sensors
+        This project involves designing and implementing an automatic visitor counter system that uses Infrared (IR)
+        sensors to detect people entering and exiting a room. By strategically placing two IR sensor pairs at the
+        entrance, the system can determine the direction of movement and accordingly increment or decrement a visitor
+        count. The total number of people present inside the room is then displayed in real-time on a 16x2 LCD display.
+        This project provides a cost-effective, contactless, and reliable method for monitoring room occupancy, which is
+        especially useful in classrooms, offices, and public buildings.
+        No Human Intervention Required: The system operates fully autonomously once powered.
+        <br><br>
+        Real-Time Feedback: The LCD continuously updates to reflect the live occupancy count.
+        <br><br>
+        Direction-Sensitive Logic: Distinguishes between entering and exiting movements using IR sensor sequence.
+        <br><br>
+        Compact and Scalable: Can be adapted for single-door or multi-door entry points.
+        <br><br>
+        Educational Value: Excellent for learning about embedded systems, sensors, and microcontroller programming.
+        <br><br>
+        Energy Efficient: Low power consumption components are used, ideal for continuous operation.
+        <br><br>
+        Affordable: Built using easily available, low-cost components like Arduino, IR sensors, and LCD.
+    </p>
+    <h2>Problem Statement</h2>
+    <p>In various public spaces, classrooms, and offices, accurately monitoring the number of people present is
+        essential for safety, management, and resource planning. However, manual counting methods are often inefficient,
+        prone to human error, and require significant labor. To address this issue, there is a growing need for a
+        simple, automated, and cost-effective system capable of detecting entries and exits, maintaining a precise count
+        of occupants, and displaying the count in real-time. Such a system would improve efficiency, ensure better
+        control of space utilization, and enhance safety protocols by providing instant access to occupancy data.</p>
+    <h2>Components</h2>
+    <p>
+    <h3>1. ATmega32</h3>
+    8-bit AVR Microcontroller Acts as the core processor of embedded systems.Handles input/output operations, performs
+    logic, and controls external devices. Has 32KB Flash memory, 2KB SRAM, and runs up to 16 MHz clock speed.Supports
+    ADC, PWM, Timers, SPI, I2C, and UART for various interfacing tasks. Popular for academic projects, automation
+    systems, and real-time applications. Programmed using AVR-GCC or Atmel Studio, and can be simulated in Proteus.
+    <h3>2. 16x2 LCD Display
+    </h3>
+    <p>Alphanumeric Display Module
+        Can display 16 characters per row, across 2 rows.
+        Shows the current visitor count in real-time.
+        Interfaced with Arduino using 4 or 8 data lines, plus control pins.
+        Often used with an I2C module to reduce wiring (optional).</p>
+    <h3>3. IR Sensor Modules (x2)
+    </h3>
+    <p>Infrared Obstacle Detection Sensors
+        <br>
+        Each module contains an IR emitter and receiver.
+        <br>
+        Detects the presence of a person by sensing IR light reflection when interrupted.
+        <br>
+        Used in pairs to detect entry and exit directions based on trigger sequence.
+        <br>
+        Easy to interface with Arduino using digital pins.
+    </p>
+    <h3>4. Power Supply (Battery or Adapter)</h3>
+    <p>
+        Power Source for the Circuit
+        <br>
+        Provides necessary voltage (typically 5V or 9V) to power the Arduino and connected components.
+        <br>
+        Can be a 9V battery, power bank, or AC-DC adapter.
+        <br>
+        For continuous operation, a wall adapter is recommended.
+    </p>
+    </p>
+    <h2>Methodology</h2>
+    <p>
+        Working of the System
+
+    <h3>Entry Detection:</h3>
+    IR Sensor 1 is triggered first, followed by IR Sensor 2.
+    System identifies this pattern as an entry.
+    Visitor count is incremented by 1.
+    <h3> Exit Detection:</h3>
+    IR Sensor 2 is triggered first, followed by IR Sensor 1.
+    System recognizes this as an exit.
+    Visitor count is decremented by 1.
+    <h3>Display Logic:</h3>
+    16x2 LCD constantly updates and displays:
+    "VIsitors: X"
+    Display is refreshed every second or upon count change.
+    <h3> Boundary Conditions:</h3>
+    Count will never go below 0 (minimum bound logic).
+    <h3>Optional: Set a maximum room capacity (e.g., 50 people):</h3>
+    Can trigger a buzzer or warning if exceeded.
+    Additional Working Details:
+    Debouncing logic is implemented to avoid false triggers.
+    Delay mechanisms ensure stable readings between sensor triggers.
+    <h3>Power-up Reset:</h3> Count resets to 0 on system restart (can be improved with EEPROM to store count).
+    <h3>Failsafe Logic:</h3> If both sensors are triggered simultaneously, the count does not change (invalid movement).
+    <br><br>
+    The system uses two IR sensors placed at the room entrance to detect the direction of movement. When a person
+    enters, the first sensor (S1) is triggered before the second (S2), and the visitor count is incremented. Conversely,
+    if the second sensor is triggered first, the system detects an exit and decrements the count. This logic ensures
+    accurate tracking of room occupancy. The updated count is displayed in real-time on a 16x2 LCD. To improve
+    reliability, the system includes debouncing, delay handling, and boundary checks to avoid false readings and prevent
+    the count from going negative or exceeding a set limit.
+    </p>
+    <h2> Conclusion:</h2>
+    <p>The system successfully detects and displays room occupancy in real-time using IR sensors.
+        <br> <br>
+        Provides a contactless and automated solution for monitoring people flow.
+        <br> <br>
+        Cost-effective and energy-efficient alternative to manual counting.
+        <br> <br>
+        Helps maintain safety and manage crowd limits, especially in enclosed spaces</p>
+
+</body>
+
+</html>
